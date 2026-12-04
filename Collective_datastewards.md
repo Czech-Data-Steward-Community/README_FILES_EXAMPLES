@@ -13,7 +13,7 @@ Authors:
 **Template Architecture & Design:** 
 Koutentaki G., Kolmačka T., Martinková P., Soldánová A.
 
-**JSON schema for Zenodo** (conversion & validation):**
+**JSON schema for Zenodo** (conversion & validation):
 Schätz M.
 
 **Forestry and Wood Sciences; Experimental Botany**:
