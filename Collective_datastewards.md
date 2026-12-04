@@ -22,6 +22,9 @@ Kristeková D.
 **Economics**:
 Hasíková  I.
 
+**Chemical Engineering**
+Martinek D., Koutentaki G.
+
 ---
 
 Other contributors:
