@@ -23,7 +23,7 @@ Kristeková D.
 Hasíková  I.
 
 **Chemical Engineering**
-Martinek D., Koutentaki G.
+Martynek D., Koutentaki G.
 
 ---
 
