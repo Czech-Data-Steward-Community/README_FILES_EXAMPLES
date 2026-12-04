@@ -15,8 +15,8 @@ Koutentaki G., Kolmačka T., Martinková P., Soldánová A.
 **JSON schema for Zenodo** (conversion & validation):**
 Schätz M.
 
-**[Forestry and Wood Sciences](discipline_examples/Agricultural and veterinary sciences/Forestry and Wood Sciences.md)**:
-Kristeková D. 
+**Forestry and Wood Sciences**:
+Kristeková D.
 ---
 
 Other contributors:
