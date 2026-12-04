@@ -8,6 +8,7 @@ Authors:
 * Schätz Martin https://orcid.org/0000-0003-0931-4017
 * Kristeková Daniela https://orcid.org/0000-0001-9242-1096
 * Hasíková  Iva	https://orcid.org/0009-0009-8124-7155
+* Martynek Dominik https://orcid.org/0000-0002-1071-1629 
 
 ### Detailed Contributions
 **Template Architecture & Design:** 
