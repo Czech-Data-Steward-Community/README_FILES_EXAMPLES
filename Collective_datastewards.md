@@ -7,6 +7,7 @@ Authors:
 * Soldánová Anna https://orcid.org/0009-0001-1109-9689
 * Schätz Martin https://orcid.org/0000-0003-0931-4017
 * Kristeková Daniela https://orcid.org/0000-0001-9242-1096
+* Hasíková  Iva	https://orcid.org/0009-0009-8124-7155
 
 ### Detailed Contributions
 **Template Architecture & Design:** 
@@ -15,13 +16,16 @@ Koutentaki G., Kolmačka T., Martinková P., Soldánová A.
 **JSON schema for Zenodo** (conversion & validation):**
 Schätz M.
 
-**Forestry and Wood Sciences**:
+**Forestry and Wood Sciences; Experimental Botany**:
 Kristeková D.
+
+**Economics**:
+Hasíková  I.
 
 ---
 
 Other contributors:
 
-* Hasíková  Iva	https://orcid.org/0009-0009-8124-7155
+
 * Kolmačková Tereza https://orcid.org/0000-0003-0829-0770
 * Vališ Jan https://orcid.org/0000-0003-0349-6868
