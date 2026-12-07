@@ -100,7 +100,8 @@ Decimal separator: period (.)
 
 In the raw datasets retrieved from Eurostat, missing observations and unavailable data points are structurally represented by a colon ( :), which is the official standard of the European Statistical System. For certain periods or specific regions where data might be confidential or statistically unreliable, this symbol may be accompanied by secondary flags (such as “: u” for low reliability or “: c” for confidentiality). 
 No values representing infinity are present in the official Eurostat consumer price index (CPI) or unemployment rate series. 
-To ensure econometric compatibility, all textual representations of missing observations from Eurostat (e.g., colons) were programmatically converted into STATA’s numeric missing value indicators (system missing “.” and extended missing “.u” for unreliable data). The estimation commands in STATA automatically handle these indicators via listwise deletion, ensuring that incomplete observations are excluded from the regressions analysis without biasing the ordinary least squares (OLS) estimator. 
+To ensure econometric compatibility, all textual representations of missing observations from Eurostat (e.g., colons) were programmatically converted into STATA’s numeric missing value indicators (system missing “.” and extended missing “.u” for unreliable data). The estimation commands in STATA automatically handle these indicators via listwise deletion, ensuring that incomplete observations are excluded from the regressions analysis without biasing the ordinary least squares (OLS) estimator.
+
 ---
 
 ## METHODOLOGY-PROVENANCE
