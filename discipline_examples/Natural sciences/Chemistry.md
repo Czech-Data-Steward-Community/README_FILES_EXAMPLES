@@ -1,8 +1,4 @@
-
-
-# YOUR TEMPLATE STARTS HERE 
-
-Specific discipline examples of this file: Chemistry
+> Specific discipline examples of this file: **Chemistry**
 
 # DATASET NAME: Raman spectra of rat thymus tissue
 
