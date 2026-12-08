@@ -1,6 +1,4 @@
-YOUR TEMPLATE STARTS HERE 
-
-Specific discipline examples of this file: Chemical and Process Engineering
+> Specific discipline examples of this file: **Chemical and Process Engineering**
 
 # DATASET NAME: In-depth CFD simulation of a spray drying process - data
 
