@@ -156,9 +156,11 @@ This README was based on the template/examples authored by the **[Collective of 
 
 ## README FILE CHANGE HISTORY
 
-README_v 1.0 (20260603)` Initial publication of the readme file.  
-README_v 1.1 (20260603)` Updates made with respect to increased no. of spectra  
-README_v 1.2 (20261204)` The original readme file was reworked for educational purposes and published in the collection of readme files examples https://github.com/Czech-Data-Steward-Community
+README_v 1.0 (20260603) `Initial publication of the readme file.` 
+
+README_v 1.1 (20260603) `Updates made with respect to increased no. of spectra.`  
+
+README_v 1.2 (20261204) `The original readme file was reworked for educational purposes and published in the collection of readme files examples https://github.com/Czech-Data-Steward-Community.`
 
 
 
