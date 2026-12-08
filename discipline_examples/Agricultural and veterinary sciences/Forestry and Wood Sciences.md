@@ -112,6 +112,7 @@ Examples / value range: 4–12
 Missing values are represented as NA. Numeric variables do not contain placeholder values; all unavailable observations are consistently encoded as NA.
 
 Czech diacritical characters in place names have been transliterated to their unaccented equivalents to improve compatibility across software environments (e.g., Ř → R, Č → C, Ž → Z). Users should take this normalization into account when matching the data with external geographic or administrative datasets.
+
 ---
 
 ## METHODOLOGY-PROVENANCE
