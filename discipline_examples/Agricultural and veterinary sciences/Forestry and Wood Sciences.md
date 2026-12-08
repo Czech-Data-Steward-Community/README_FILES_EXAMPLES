@@ -1,7 +1,4 @@
- YOUR TEMPLATE STARTS HERE 
-
-Specific discipline examples of this file: Forestry and Wood Sciences
-
+> Specific discipline examples of this file: **Forestry and Wood Sciences**
 
 # DATASET NAME: Dataset of Forest Growing Stock and Climatic Variables across Selected Locations in the Czech Republic
 
