@@ -1,8 +1,4 @@
-
- YOUR TEMPLATE STARTS HERE 
-
-Specific discipline examples of this file: Economics
-
+> Specific discipline examples of this file: **Economics**
 
 # DATASET NAME: Dataset for: Testing the Trade-off: The Phillips Curve in the First Quarter of the 21st Century  
 
