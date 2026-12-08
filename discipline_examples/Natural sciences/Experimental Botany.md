@@ -1,8 +1,4 @@
-
-YOUR TEMPLATE STARTS HERE 
-
-Specific discipline examples of this file: Experimental Botany
-
+> Specific discipline examples of this file: **Experimental Botany**
 
 # DATASET NAME: Dataset of Spring Wheat Growth, Physiology, and Yield under Drought Stress and Different Irrigation Regimes
 
