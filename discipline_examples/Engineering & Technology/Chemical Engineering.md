@@ -13,6 +13,7 @@ README version: _README_v1-1
 PID: https://doi.org/10.5281/zenodo.15791349 
 
 This document includes a modified version of the original README file from the published dataset: Martynek, D., Ridvan, L., & Šoóš, M. (2025). In-depth CFD simulation of a spray drying process of Indometacin using Ethanol as a solvent - data [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.15791349. Parts of the file have been changed, reimagined, or removed to create this example. This adapted version is meant for educational purposes. For the official dataset, README and original publication, please refer to the DOI above.
+
 ---
 
 ## DESCRIPTION
@@ -80,6 +81,7 @@ The Wave_model_parametric_study sub-folder contains .xlsx and .csv files that we
 and correspond to particles leaving the spray dryer. The study was carried out to find best-fitting parameter settings for agreement between the simulation and experimental particle size histograms, and absolute errors between the simulated and experimentally-obtained particle sizes. 
 
 The results were then analyzed using the Particle_size_analysis.py code, and the output fractions1 variable was used as the input to the RMSE.xlsx file in the corresponding column. The columns of the RMSE.xlsx have the same naming as the original data files in this sub-folder, outlet_waveXX_0pY, where the XX is the Wave breakup B1 parameter and ranges between 1 and 60; and Y is part of the B0 Wave breakup parameter, which was set between 20 and 61.
+
 ---
 
 ## METHODOLOGY-PROVENANCE
