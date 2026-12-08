@@ -52,6 +52,7 @@ ISSN 0026-265X, https://doi.org/10.1016/j.microc.2026.119998
 
 ### Directory Structure
 
+```
 │── 000_ReadMe.md
 │── 000_Documentation
 │── 001_Data-Raw
@@ -59,6 +60,7 @@ ISSN 0026-265X, https://doi.org/10.1016/j.microc.2026.119998
 │── 003_Data-Analyzed
 ├── 004_Code
 ├── 005_Publications
+```
 
 ### File Descriptions
   
