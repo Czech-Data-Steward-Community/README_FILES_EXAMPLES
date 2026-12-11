@@ -2,7 +2,7 @@
 """
 Local offline converter for the Czech Data Steward Community README template.
 Accepts a filled-in _README-MD.md OR _README-TXT.txt file and generates the
-matching .json and complementary text/markdown file locally (100% offline).
+matching .json and complementary text/markdown file locally.
 
 Usage:
     python convert_readme.py _README-MD.md
