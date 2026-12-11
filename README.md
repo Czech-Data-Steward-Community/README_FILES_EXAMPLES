@@ -53,7 +53,7 @@ Recommended workflow:
 ## Generate All Formats Locally
 If you prefer to work locally on your own computer—or want to fill out only one template (either .md or .txt) and generate the remaining formats automatically—you can use the converter script provided in this repository.
 
-Download or copy the [converter](templates/converter_2json.py) and use the [instructions](https://github.com/Czech-Data-Steward-Community/README_FILES_EXAMPLES/blob/main/templates/How%20to%20convert%20MD%20or%20TXT%20to%20JSON.md) to convert one of your text formats (either .md or .txt) to json, as well as the second text format.
+Download or copy the [converter](templates/converter_2json.py) and use the [instructions](https://github.com/Czech-Data-Steward-Community/README_FILES_EXAMPLES/blob/main/templates/How%20to%20convert%20MD%20or%20TXT%20to%20JSON.md) to convert one of your text formats (either .md or .txt) to json, as well as the second text format. The converter was made by code created by Gemini and prompted by G. Koutentaki.
 
 ---
 
