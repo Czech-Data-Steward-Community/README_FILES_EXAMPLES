@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 Local offline converter for the Czech Data Steward Community README template.
-Converts a filled-in _README-MD.md (or core-file.md) into the exact repository
-JSON structure and clean plain-text (_README-TXT.txt) format locally.
+Accepts a filled-in _README-MD.md OR _README-TXT.txt file and generates the
+matching .json and complementary text/markdown file locally (100% offline).
 
 Usage:
     python convert_readme.py _README-MD.md
+    python convert_readme.py _README-TXT.txt
 """
 
 import copy
@@ -155,7 +156,6 @@ JSON_SCHEMA_TEMPLATE = {
     },
 }
 
-# Maps Markdown ### / #### headings to the exact keys in template.description
 HEADING_TO_KEY = {
     "brief description": "brief_description",
     "research context": "research_context",
@@ -182,7 +182,7 @@ HEADING_TO_KEY = {
 
 
 def strip_template_boilerplate(text: str) -> str:
-    """Keep content starting from '# DATASET NAME:' and remove instruction blockquotes (> ...)."""
+    """Keep content starting from '# DATASET NAME:' (ignoring Guidelines/License) and drop '>' comments."""
     marker = "# DATASET NAME:"
     idx = text.find(marker)
     if idx != -1:
@@ -225,19 +225,17 @@ def parse_basic_info(section_text: str, basic_info_obj: dict) -> None:
             basic_info_obj[key]["value"] = clean_brackets(val)
 
 
-def parse_markdown_to_repo_json(md_text: str) -> dict:
-    """Populate the exact Czech Data Steward Community JSON structure from Markdown."""
-    cleaned = strip_template_boilerplate(md_text)
+def parse_to_repo_json(raw_text: str) -> dict:
+    """Populate the exact Czech Data Steward Community JSON structure from .md or .txt."""
+    cleaned = strip_template_boilerplate(raw_text)
     output = copy.deepcopy(JSON_SCHEMA_TEMPLATE)
     desc_obj = output["template"]["description"]
     meta_obj = output["template"]["metadata"]
 
-    # 1. Dataset Name -> template.metadata.dataset_name
     title_match = re.search(r"^#\s+DATASET NAME:\s*(.+)$", cleaned, re.MULTILINE)
     if title_match:
         meta_obj["dataset_name"] = clean_brackets(title_match.group(1))
 
-    # 2. Split into ## Top-Level Sections
     h2_blocks = re.split(r"^##\s+", cleaned, flags=re.MULTILINE)[1:]
 
     for block in h2_blocks:
@@ -249,7 +247,6 @@ def parse_markdown_to_repo_json(md_text: str) -> dict:
             parse_basic_info(body, output["template"]["basic_information"])
             continue
 
-        # Check for ### Subsections (and #### Abbreviations inside Naming Conventions)
         if re.search(r"^###\s+", body, re.MULTILINE):
             h3_blocks = re.split(r"^###\s+", body, flags=re.MULTILINE)[1:]
             for sub in h3_blocks:
@@ -257,7 +254,6 @@ def parse_markdown_to_repo_json(md_text: str) -> dict:
                 sub_title = sub_header.strip().lower()
                 sub_body = sub_body.strip()
 
-                # Special handling for Naming Conventions -> #### Abbreviations
                 if sub_title == "naming conventions" and re.search(
                     r"^####\s+Abbreviations", sub_body, re.MULTILINE | re.IGNORECASE
                 ):
@@ -275,15 +271,12 @@ def parse_markdown_to_repo_json(md_text: str) -> dict:
                 if target_key and target_key in desc_obj:
                     desc_obj[target_key]["value"] = clean_brackets(sub_body)
                 else:
-                    # Preserve any custom ### subsections added by the researcher
                     custom_key = re.sub(r"[^a-z0-9]+", "_", sub_title).strip("_")
                     meta_obj[custom_key] = clean_brackets(sub_body)
         else:
-            # Top-level ## sections without ### (Proposed Citation, Acknowledgements, Change History)
             meta_key = re.sub(r"[^a-z0-9]+", "_", section_title).strip("_")
             meta_obj[meta_key] = clean_brackets(body)
 
-    # Remove deleted/empty optional keys from description if the researcher deleted those sections
     present_headings = {
         h.strip().lower()
         for h in re.findall(r"^###+\s+(.+)$", cleaned, flags=re.MULTILINE)
@@ -296,59 +289,47 @@ def parse_markdown_to_repo_json(md_text: str) -> dict:
     return output
 
 
-def generate_plain_text(md_text: str) -> str:
-    """Convert cleaned Markdown into readable plain text (_README-TXT.txt style)."""
-    cleaned = strip_template_boilerplate(md_text)
-    txt_lines = []
-    for line in cleaned.splitlines():
-        line = re.sub(
-            r"\[([^\]]+)\]\((mailto:)?([^\)]+)\)",
-            lambda m: m.group(1) if m.group(1) == m.group(3) else f"{m.group(1)} ({m.group(3)})",
-            line,
-        )
-        if line.startswith("# "):
-            heading = line[2:].strip()
-            txt_lines.extend([heading, "=" * len(heading)])
-        elif line.startswith("## "):
-            heading = line[3:].strip()
-            txt_lines.extend(["", heading, "-" * len(heading)])
-        elif line.startswith("### "):
-            heading = line[4:].strip()
-            txt_lines.extend(["", heading.upper()])
-        elif line.startswith("#### "):
-            heading = line[5:].strip()
-            txt_lines.extend(["", heading + ":"])
-        elif line.strip() == "---":
-            continue
-        else:
-            txt_lines.append(line.replace("`", ""))
-
-    return "\n".join(txt_lines).strip() + "\n"
-
-
 def convert_file(input_path: Path) -> None:
     if not input_path.exists():
         print(f"Error: File not found -> {input_path}", file=sys.stderr)
         sys.exit(1)
 
-    raw_md = input_path.read_text(encoding="utf-8")
-    structured_data = parse_markdown_to_repo_json(raw_md)
-    plain_text = generate_plain_text(raw_md)
+    ext = input_path.suffix.lower()
+    if ext not in {".md", ".txt"}:
+        print("Error: Please provide a .md or .txt README file.", file=sys.stderr)
+        sys.exit(1)
 
+    raw_text = input_path.read_text(encoding="utf-8")
+    cleaned_body = strip_template_boilerplate(raw_text) + "\n"
+    structured_data = parse_to_repo_json(raw_text)
+
+    created_files = []
+
+    # Always generate the matching .json file
     json_out = input_path.with_suffix(".json")
-    txt_out = input_path.with_suffix(".txt")
-
     json_out.write_text(
         json.dumps(structured_data, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    txt_out.write_text(plain_text, encoding="utf-8")
+    created_files.append(json_out)
 
-    print(f"Generated locally (100% offline):\n  - {json_out}\n  - {txt_out}")
+    # Generate the complementary .txt or .md file without overwriting the input
+    if ext == ".md":
+        txt_out = input_path.with_suffix(".txt")
+        txt_out.write_text(cleaned_body, encoding="utf-8")
+        created_files.append(txt_out)
+    else:
+        md_out = input_path.with_suffix(".md")
+        md_out.write_text(cleaned_body, encoding="utf-8")
+        created_files.append(md_out)
+
+    print("Generated locally (100% offline):")
+    for f in created_files:
+        print(f"  - {f}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python convert_readme.py <path_to_filled_readme.md>")
+        print("Usage: python convert_readme.py <path_to_filled_readme.md_or_txt>")
         sys.exit(1)
     convert_file(Path(sys.argv[1]))
