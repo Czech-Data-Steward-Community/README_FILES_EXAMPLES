@@ -323,7 +323,7 @@ def convert_file(input_path: Path) -> None:
         md_out.write_text(cleaned_body, encoding="utf-8")
         created_files.append(md_out)
 
-    print("Generated locally (100% offline):")
+    print("Generated locally:")
     for f in created_files:
         print(f"  - {f}")
 
